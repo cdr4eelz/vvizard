@@ -77,7 +77,7 @@ struct SM_DATA {
     volatile uint32_t buff_size;            // K_SHBUF_SIZEB
     volatile uint32_t buff_head;
     volatile uint32_t buff_tail;
-    volatile int8_t     buff_data[K_SHBUF_SIZEB];
+    volatile char       buff_data[K_SHBUF_SIZEB];
     volatile uint32_t magic2;               // K_MAGIC_VERSION
 };
 
@@ -114,13 +114,14 @@ typedef void (*ISR_ENTRY_POINT)(void);
 
 void SM_INIT7(struct SM_DATA *sm);
 
-void uwrite_int8s_ISR(int8_t* src);
+void uwrite_int8s_ISR(const char* src);
 void uwait_ISR(void);
 
-void uwrite_clock_ISR(uint32_t clk_bcd, int8_t* buf); // Caller ensures >= 6 bytes
+void uwrite_clock_ISR(uint32_t clk_bcd, uint32_t secs,
+                        uint32_t frames, char* buf); // Caller ensures buf size
 
 // This buffer is used to hold strings for output to UART (uwrite et.al.)
 #define K_TBUF_SIZE (256)
-extern int8_t gTBUF[K_TBUF_SIZE]; // Can be confusing as to where this gets located
+extern char gTBUF[K_TBUF_SIZE]; // Can be confusing as to where this gets located
 
 #endif // PROJ_SHARED7_H_
